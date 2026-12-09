@@ -216,10 +216,14 @@ footer p+p{margin-top:6px}
 
 <footer>
   <p>© 2026 Loteamento Fazenda do Sossego · Cabreúva/SP</p>
-  
+  <p>Esta página usa cookies de medição do Google (Analytics) para contar visitas e cliques. Não há formulário nem coleta de dados pessoais.</p>
 </footer>
 
 <script>
+var GA4_ID = 'G-1KBD43RPBL';
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+(function(){ var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+GA4_ID; document.head.appendChild(s); gtag('js', new Date()); gtag('config', GA4_ID); })();
 // Página do corretor. O contato vem do próprio link que o corretor envia ao cliente:
 //   ...pagina.html?nome=Fulano%20de%20Tal&whats=11999998888&creci=123456
 // Sem esses dados, os botões somem e aparece um aviso para falar com quem enviou a página.
@@ -236,6 +240,7 @@ document.querySelectorAll('.js-wa').forEach(function(a){
   var txt = MSG + (lote ? ' sobre o ' + lote + '.' : '.');
   a.href = 'https://wa.me/' + whats + '?text=' + encodeURIComponent(txt);
   a.target = '_blank'; a.rel = 'noopener';
+  a.addEventListener('click', function(){ gtag('event', 'clique_whatsapp_corretor', {lote: lote || 'geral'}); });
 });
 var who = document.getElementById('who');
 if (ok) {
